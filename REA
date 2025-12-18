@@ -1,0 +1,12 @@
+## ARCHITECTURE
+
+- Card class
+	[x] Name: str
+	[x] Url: str
+	[x] Visited: bool
+- Board class
+	[] Cards: arr[16]
+	[] Score: num
+	[] fetchData()
+- Cards data
+	[] Data: arr[16 src]
