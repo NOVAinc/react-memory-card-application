@@ -5,8 +5,8 @@
 	[x] Url: str
 	[x] Visited: bool
 - Board class
-	[] Cards: arr[16]
-	[] Score: num
-	[] fetchData()
+	[x] Cards: arr[16]
+	[x] Score: num
+	[x] initializeCards(data)
 - Cards data
 	[] Data: arr[16 src]
