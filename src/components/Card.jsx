@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export default function Card({ id, name, imgSrc, onClick }) {
   const [visited, setVisited] = useState(false);
 

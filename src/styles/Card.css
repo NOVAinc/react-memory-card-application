@@ -1,0 +1,11 @@
+.card-container {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  width: 155px;
+  border: 1px solid white;
+  border-radius: 1rem;
+  margin: 1rem;
+  justify-content: space-between;
+  overflow: hidden;
+}

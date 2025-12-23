@@ -1,12 +1,12 @@
 ## ARCHITECTURE
 
-- Card class
+- Card component 
 	[x] Name: str
 	[x] Url: str
 	[x] Visited: bool
-- Board class
-	[x] Cards: arr[16]
-	[x] Score: num
-	[x] initializeCards(data)
+- Board component
+	[] Cards: arr[16]
+	[] Score: num
+	[] initializeCards(data)
 - Cards data
-	[] Data: arr[16 src]
+	[x] Data: arr[16 src]

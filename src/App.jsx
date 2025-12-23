@@ -1,5 +1,6 @@
 import Board from "./components/Board";
-import "./App.css";
+import "./styles/App.css";
+import "./styles/Card.css";
 
 function App() {
   return <Board />;
