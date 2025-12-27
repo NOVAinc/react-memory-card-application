@@ -15,28 +15,38 @@ export default function Board({}) {
     setQuery(field.value);
   }
 
+  const [data, setData] = useState([]);
   const [query, setQuery] = useState("");
-  const [maxScore, setMaxScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
   const [currentScore, setCurrentScore] = useState(0);
 
   useEffect(() => {
     const API_KEY = "gPx5h1Fj8h3d1FuigDTxFlYDI0fW0VtU";
-    const URL = "api.giphy.com/v1/gifs/search";
+    const URL = "https://api.giphy.com/v1/gifs/search";
     const LIMIT = "12";
 
-    {
-      try {
-        const request = fetch(
-          `${URL}?` + `api_key=${API_KEY}` + `&q=${query}` + `&limit=${LIMIT}`
-        );
+    async function fetchImages() {
+      if (query) {
+        try {
+          const response = await fetch(
+            `${URL}?` + `api_key=${API_KEY}` + `&q=${query}` + `&limit=${LIMIT}`
+          );
 
-        if (request.status != 200) {
-          console.log(request.status);
+          if (response.ok) {
+            console.log(response);
+            const result = await response.json();
+            console.log(result);
+            setData(result.data);
+          } else {
+            console.log(response.status);
+          }
+        } catch (e) {
+          console.log(e);
         }
-      } catch (e) {
-        console.log(e);
       }
     }
+
+    fetchImages();
   }, [query]);
 
   return (
@@ -44,21 +54,20 @@ export default function Board({}) {
       <h1>Memory Game</h1>
       <Search onClick={handleQueryClick}></Search>
       <p>Try not to click the same card twice</p>
-      <h3>Max score: {maxScore}</h3>
-      <h3>Current score: {currentScore}</h3>
+      <h3>Best score: {bestScore}</h3>
+      <h3>Current score: {currentScore}/12</h3>
       <div className="cards">
-        {/* {data.map((character) => {
-          return (
-            <Card
-              key={character.id}
-              id={character.id}
-              name={character.name}
-              imgSrc={
-                "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjlqM3NnaXRoc3pvcDZsMTBpdXVrNXgzcGt0NmZsNGZ0YmloaHJ6YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jEirVKZl0JytW/giphy.gif"
-              }
-            ></Card>
-          );
-        })} */}
+        {data &&
+          data.map((image) => {
+            return (
+              <Card
+                key={image.id}
+                id={image.id}
+                name={image.title}
+                imgSrc={image.images.downsized.url}
+              ></Card>
+            );
+          })}
       </div>
     </div>
   );

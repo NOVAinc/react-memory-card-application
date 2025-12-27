@@ -1,3 +1,10 @@
+:root,
+::before,
+::after,
+* {
+  margin: 0;
+}
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -7,6 +14,7 @@
 
 .cards {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   justify-content: center;
 }

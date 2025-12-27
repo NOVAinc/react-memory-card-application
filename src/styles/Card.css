@@ -1,11 +1,30 @@
 .card-container {
   display: flex;
   flex-direction: column;
+  justify-content: end;
   height: 200px;
   width: 155px;
   border: 1px solid white;
   border-radius: 1rem;
   margin: 1rem;
-  justify-content: space-between;
   overflow: hidden;
+}
+
+.card-name-wrapper {
+  width: calc(100% - 1rem);
+  height: 2rem;
+  overflow: hidden;
+  align-items: center;
+}
+
+.card-name {
+  text-wrap-mode: nowrap;
+  padding-left: 1rem;
+  width: calc(100% - 2rem);
+  height: 100%;
+}
+
+.card-picture {
+  height: calc(100% - 2rem);
+  object-fit: cover;
 }
