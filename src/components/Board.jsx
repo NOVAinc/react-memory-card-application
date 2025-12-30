@@ -2,9 +2,54 @@ import { useState, useEffect } from "react";
 import Search from "./Search";
 import Card from "./Card";
 
+function shuffleArray(data) {
+  data.forEach((item) => {
+    item.order = Math.random() * 12;
+  });
+
+  console.log("Unordered data: ");
+  console.log(data);
+  const newData = [...data];
+
+  newData.sort((a, b) => a.order - b.order);
+
+  console.log("Ordered data: ");
+  console.log(newData);
+
+  return newData;
+}
+
 export default function Board({}) {
-  function handleCardClick() {
-    // TODO
+  function restartData(data) {
+    const newData = [...data];
+
+    newData.forEach((entry) => (entry.isClicked = false));
+
+    setData(newData);
+  }
+
+  function handleCardClick(id) {
+    console.log("Current array: ");
+    console.table(data);
+
+    // Mark the correct card as clicked
+    data.forEach((entry) => {
+      if (entry.id === id) {
+        if (entry.isClicked === true) {
+          setCurrentScore(0);
+          restartData(data);
+        } else {
+          entry.isClicked = true;
+          setCurrentScore(currentScore + 1);
+          if (currentScore >= bestScore) {
+            setBestScore(currentScore + 1);
+          }
+        }
+      }
+      return entry;
+    });
+
+    setData(shuffleArray(data));
   }
 
   function handleQueryClick(e) {
@@ -25,6 +70,8 @@ export default function Board({}) {
     const URL = "https://api.giphy.com/v1/gifs/search";
     const LIMIT = "12";
 
+    setBestScore(0);
+    setCurrentScore(0);
     async function fetchImages() {
       if (query) {
         try {
@@ -33,10 +80,12 @@ export default function Board({}) {
           );
 
           if (response.ok) {
-            console.log(response);
-            const result = await response.json();
-            console.log(result);
-            setData(result.data);
+            const data = await response.json();
+            const result = data.data.map((entry) => {
+              entry.isClicked = false;
+              return entry;
+            });
+            setData(result);
           } else {
             console.log(response.status);
           }
@@ -65,6 +114,7 @@ export default function Board({}) {
                 id={image.id}
                 name={image.title}
                 imgSrc={image.images.downsized.url}
+                onClick={handleCardClick}
               ></Card>
             );
           })}
